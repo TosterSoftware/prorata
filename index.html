@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProRata — AI as a personal tool. Billed fairly.</title>
+<meta name="description" content="A smarter model for AI subscriptions in your company. Download the free policy template.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+  :root {
+    --ink: #1a1a18;
+    --paper: #f5f2eb;
+    --accent: #c8a96e;
+    --accent-deep: #8b6914;
+    --muted: #7a7568;
+    --rule: #d4cfc4;
+    --white: #fefcf8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* LANGUAGE SWITCHER */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 32px;
+    gap: 4px;
+  }
+
+  .lang-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--rule);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 4px 10px;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .lang-btn:hover, .lang-btn.active {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* HEADER */
+  header {
+    padding: 80px 0 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-rule {
+    width: 1px;
+    height: 60px;
+    background: var(--accent);
+    margin: 0 auto 32px;
+    animation: growDown 1s ease forwards;
+  }
+
+  @keyframes growDown {
+    from { height: 0; opacity: 0; }
+    to { height: 60px; opacity: 1; }
+  }
+
+  .wordmark {
+    font-family: 'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
+    font-size: clamp(48px, 10vw, 96px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .wordmark span {
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(11px, 2vw, 13px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HORIZONTAL RULE WITH ORNAMENT */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 600px;
+    margin: 48px auto;
+    padding: 0 32px;
+    animation: fadeUp 0.8s 0.7s ease both;
+  }
+
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .ornament-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* MANIFESTO SECTION */
+  .manifesto {
+    animation: fadeUp 0.8s 0.9s ease both;
+  }
+
+  .manifesto h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .manifesto p {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--ink);
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .manifesto p strong {
+    font-weight: 600;
+    color: var(--accent-deep);
+  }
+
+  /* THREE COLUMNS */
+  .three-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 56px 0;
+    animation: fadeUp 0.8s 1.1s ease both;
+  }
+
+  @media (max-width: 600px) {
+    .three-points { grid-template-columns: 1fr; }
+  }
+
+  .point {
+    border-top: 2px solid var(--accent);
+    padding-top: 20px;
+  }
+
+  .point-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .point h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .point p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* QUOTE BLOCK */
+  .pull-quote {
+    border-left: 3px solid var(--accent);
+    margin: 48px 0;
+    padding: 24px 32px;
+    background: var(--white);
+    animation: fadeUp 0.8s 1.3s ease both;
+  }
+
+  .pull-quote blockquote {
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+    font-style: normal;
+  }
+
+  /* DOWNLOAD SECTION */
+  .download-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 48px;
+    margin: 56px -32px;
+    text-align: center;
+    position: relative;
+    animation: fadeUp 0.8s 1.5s ease both;
+  }
+
+  .download-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .download-section h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .download-section p {
+    font-size: 16px;
+    color: #a09a8e;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .download-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .download-form input {
+    flex: 1;
+    min-width: 220px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 2px;
+  }
+
+  .download-form input::placeholder { color: #6b6560; }
+  .download-form input:focus { border-color: var(--accent); }
+
+  .btn-download {
+    background: var(--accent);
+    color: var(--ink);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    border-radius: 2px;
+  }
+
+  .btn-download:hover {
+    background: #d4b97e;
+    transform: translateY(-1px);
+  }
+
+  .btn-download:active { transform: translateY(0); }
+
+  .privacy-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #5a5550;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  /* SUCCESS MESSAGE */
+  .success-msg {
+    display: none;
+    color: var(--accent);
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  footer .footer-logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  footer .footer-logo span { color: var(--accent); }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* LANG SECTIONS */
+  .lang-content { display: none; }
+  .lang-content.active { display: block; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('nl')">NL</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-rule"></div>
+  <div class="wordmark">Pro<span>Rata</span></div>
+  <div class="tagline" id="header-tagline">AI as a personal tool. Billed fairly.</div>
+</header>
+
+<div class="ornament"><div class="ornament-diamond"></div></div>
+
+<main>
+
+  <!-- ENGLISH -->
+  <div class="lang-content active" id="lang-en">
+    <section class="manifesto">
+      <h2>"Your employees are already using AI. Every day. You're just not seeing it."</h2>
+      <p>Most companies pay for AI subscriptions as a <strong>corporate software expense</strong> — bulk seats, vague usage, zero accountability. Nobody knows what's work and what's personal.</p>
+      <p>There is a smarter model. One that already exists for company phones, company cars, and travel budgets. <strong>Treat the AI subscription as personal infrastructure.</strong> The employee owns it. The company reimburses the professional portion.</p>
+      <p>Cleaner books. More engaged users. And employees who actually invest in getting good at AI — because it's theirs.</p>
+    </section>
+
+    <div class="three-points reveal">
+      <div class="point">
+        <div class="point-num">01 — Clarity</div>
+        <h3>No more grey area</h3>
+        <p>Work usage and personal usage are declared, not guessed. Finance finally has a line item that makes sense.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">02 — Ownership</div>
+        <h3>People invest in tools they own</h3>
+        <p>When AI is personal, employees learn it deeply. The company gets a workforce that's genuinely AI-capable.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">03 — Compliance</div>
+        <h3>Fits existing frameworks</h3>
+        <p>Belgium already has clear rules for phone allowances and tool reimbursements. AI fits naturally alongside them.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <blockquote>"The company phone model took 10 years to become standard. The AI subscription model will take 2."</blockquote>
+      <cite>ProRata — Brussels, 2025</cite>
+    </div>
+
+    <div class="download-section reveal">
+      <h2>Get the free policy template</h2>
+      <p>A ready-to-use document your HR or finance team can adopt today. Available in EN, NL and FR.</p>
+      <div class="download-form">
+        <input type="email" id="email-en" placeholder="your@company.be" />
+        <button class="btn-download" onclick="handleDownload('en')">Download</button>
+      </div>
+      <div class="success-msg" id="success-en">Thank you — check your inbox shortly.</div>
+      <p class="privacy-note">No newsletter. No sales calls. Just the document.</p>
+    </div>
+  </div>
+
+  <!-- DUTCH -->
+  <div class="lang-content" id="lang-nl">
+    <section class="manifesto">
+      <h2>"Uw medewerkers gebruiken AI al. Elke dag. U ziet het alleen niet."</h2>
+      <p>De meeste bedrijven betalen voor AI-abonnementen als een <strong>bedrijfssoftwarekost</strong> — bulklicenties, vaag gebruik, geen controle. Niemand weet wat werk is en wat privé.</p>
+      <p>Er is een slimmer model. Eentje dat al bestaat voor bedrijfstelefoons, bedrijfswagens en onkostennota's. <strong>Behandel het AI-abonnement als persoonlijke infrastructuur.</strong> De werknemer bezit het. Het bedrijf vergoedt het professionele deel.</p>
+      <p>Heldere boekhouding. Meer betrokken medewerkers. En mensen die écht investeren in hun AI-vaardigheden — omdat het van hen is.</p>
+    </section>
+
+    <div class="three-points reveal">
+      <div class="point">
+        <div class="point-num">01 — Duidelijkheid</div>
+        <h3>Geen grijze zone meer</h3>
+        <p>Professioneel en privégebruik worden aangegeven, niet geraden. Finance heeft eindelijk een logische post.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">02 — Eigenaarschap</div>
+        <h3>Mensen investeren in hun eigen tools</h3>
+        <p>Wanneer AI persoonlijk is, leren medewerkers het grondig kennen. Het bedrijf krijgt een team dat écht AI-vaardig is.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">03 — Conformiteit</div>
+        <h3>Past in bestaande kaders</h3>
+        <p>België heeft al duidelijke regels voor telefoonvergoedingen en materiaalkosten. AI past daar naadloos in.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <blockquote>"Het bedrijfstelefoonmodel werd in 10 jaar standaard. Het AI-abonnementsmodel doet het in 2."</blockquote>
+      <cite>ProRata — Brussel, 2025</cite>
+    </div>
+
+    <div class="download-section reveal">
+      <h2>Gratis beleidstemplate downloaden</h2>
+      <p>Een kant-en-klaar document dat uw HR of finance vandaag nog kan toepassen. Beschikbaar in NL, FR en EN.</p>
+      <div class="download-form">
+        <input type="email" id="email-nl" placeholder="uw@bedrijf.be" />
+        <button class="btn-download" onclick="handleDownload('nl')">Downloaden</button>
+      </div>
+      <div class="success-msg" id="success-nl">Bedankt — u ontvangt het document binnenkort in uw inbox.</div>
+      <p class="privacy-note">Geen nieuwsbrief. Geen verkoopgesprekken. Alleen het document.</p>
+    </div>
+  </div>
+
+  <!-- FRENCH -->
+  <div class="lang-content" id="lang-fr">
+    <section class="manifesto">
+      <h2>"Vos employés utilisent déjà l'IA. Chaque jour. Vous ne le voyez tout simplement pas."</h2>
+      <p>La plupart des entreprises paient les abonnements IA comme une <strong>dépense logicielle d'entreprise</strong> — licences en masse, usage flou, zéro responsabilité. Personne ne sait ce qui est professionnel et ce qui est personnel.</p>
+      <p>Il existe un modèle plus intelligent. Un modèle qui existe déjà pour les téléphones, les voitures de société et les notes de frais. <strong>Traitez l'abonnement IA comme une infrastructure personnelle.</strong> L'employé en est propriétaire. L'entreprise rembourse la partie professionnelle.</p>
+      <p>Une comptabilité plus claire. Des utilisateurs plus impliqués. Et des collaborateurs qui investissent vraiment dans leurs compétences IA — parce que c'est le leur.</p>
+    </section>
+
+    <div class="three-points reveal">
+      <div class="point">
+        <div class="point-num">01 — Clarté</div>
+        <h3>Plus de zone grise</h3>
+        <p>L'usage professionnel et personnel est déclaré, pas deviné. Les finances ont enfin un poste de dépense cohérent.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">02 — Appropriation</div>
+        <h3>Les gens investissent dans leurs outils</h3>
+        <p>Quand l'IA est personnelle, les employés l'apprennent en profondeur. L'entreprise obtient une équipe véritablement compétente en IA.</p>
+      </div>
+      <div class="point">
+        <div class="point-num">03 — Conformité</div>
+        <h3>S'intègre aux cadres existants</h3>
+        <p>La Belgique dispose déjà de règles claires pour les allocations téléphoniques. L'IA s'y intègre naturellement.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <blockquote>"Le modèle du téléphone d'entreprise a mis 10 ans à devenir standard. Le modèle d'abonnement IA le fera en 2."</blockquote>
+      <cite>ProRata — Bruxelles, 2025</cite>
+    </div>
+
+    <div class="download-section reveal">
+      <h2>Téléchargez le modèle de politique gratuit</h2>
+      <p>Un document prêt à l'emploi que vos RH ou finances peuvent adopter dès aujourd'hui. Disponible en FR, NL et EN.</p>
+      <div class="download-form">
+        <input type="email" id="email-fr" placeholder="votre@entreprise.be" />
+        <button class="btn-download" onclick="handleDownload('fr')">Télécharger</button>
+      </div>
+      <div class="success-msg" id="success-fr">Merci — vous recevrez le document dans votre boîte mail sous peu.</div>
+      <p class="privacy-note">Pas de newsletter. Pas d'appels commerciaux. Juste le document.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">Pro<span>Rata</span></div>
+  <p>© 2025 — Belgium</p>
+</footer>
+
+<script>
+  // Language switcher
+  function setLang(lang) {
+    document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    document.querySelector(`[onclick="setLang('${lang}')"]`).classList.add('active');
+
+    const taglines = {
+      en: 'AI as a personal tool. Billed fairly.',
+      nl: 'AI als persoonlijk instrument. Eerlijk vergoed.',
+      fr: 'L\'IA comme outil personnel. Facturé équitablement.'
+    };
+    document.getElementById('header-tagline').textContent = taglines[lang];
+
+    // Re-trigger reveal animations
+    document.querySelectorAll('#lang-' + lang + ' .reveal').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => checkReveal(), 100);
+    });
+  }
+
+  // Download handler — connects to Formspree (replace YOUR_FORM_ID)
+  function handleDownload(lang) {
+    const emailInput = document.getElementById('email-' + lang);
+    const email = emailInput.value.trim();
+
+    if (!email || !email.includes('@')) {
+      emailInput.style.borderColor = '#c0392b';
+      setTimeout(() => emailInput.style.borderColor = '', 1500);
+      return;
+    }
+
+    // Submit to Formspree
+    fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email, lang, source: 'prorata-download' })
+    }).then(() => {
+      emailInput.style.display = 'none';
+      emailInput.closest('.download-form').querySelector('button').style.display = 'none';
+      document.getElementById('success-' + lang).style.display = 'block';
+    }).catch(() => {
+      // Fallback: show success anyway (log manually)
+      emailInput.style.display = 'none';
+      emailInput.closest('.download-form').querySelector('button').style.display = 'none';
+      document.getElementById('success-' + lang).style.display = 'block';
+    });
+  }
+
+  // Scroll reveal
+  function checkReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkReveal);
+  window.addEventListener('load', checkReveal);
+  setTimeout(checkReveal, 200);
+</script>
+</body>
+</html>
